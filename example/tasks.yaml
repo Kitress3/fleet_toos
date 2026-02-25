@@ -1,0 +1,31 @@
+# Example task configuration for Multi-Task Configuration Parser & Batch Executor
+# Save as tasks.yaml or tasks.json
+
+settings:
+  max_parallelism: 4
+
+tasks:
+  - id: task-1
+    command: echo "Hello from task 1"
+    timeout: 10
+    retry_count: 0
+    dependencies: []
+
+  - id: task-2
+    command: sleep 1 && echo "Task 2 completed"
+    timeout: 15
+    retry_count: 1
+    retry_delay: 0.5
+    dependencies: []
+
+  - id: task-3
+    command: cat /etc/hostname
+    timeout: 5
+    retry_count: 0
+    dependencies: [task-1]
+
+  - id: task-4
+    command: echo "Final task"
+    timeout: 10
+    retry_count: 0
+    dependencies: [task-2, task-3]
